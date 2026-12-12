@@ -1,7 +1,0 @@
-com.cashbook.app-pngs-0 /home/moren-maher/money_app/app/build/generated/res/pngs/release
-com.cashbook.app-resValues-1 /home/moren-maher/money_app/app/build/generated/res/resValues/release
-com.cashbook.app-packageReleaseResources-2 /home/moren-maher/money_app/app/build/intermediates/incremental/release/packageReleaseResources/merged.dir
-com.cashbook.app-packageReleaseResources-3 /home/moren-maher/money_app/app/build/intermediates/incremental/release/packageReleaseResources/stripped.dir
-com.cashbook.app-release-4 /home/moren-maher/money_app/app/build/intermediates/merged_res/release/mergeReleaseResources
-com.cashbook.app-main-5 /home/moren-maher/money_app/app/src/main/res
-com.cashbook.app-release-6 /home/moren-maher/money_app/app/src/release/res
