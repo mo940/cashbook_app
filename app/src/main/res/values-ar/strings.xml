@@ -42,16 +42,16 @@
     <string name="source_manual">يدوي</string>
     <string name="menu_goals">الأهداف</string>
     <string name="goals_title">أهداف الادخار</string>
-    <string name="goal_add">＋ هدف جديد</string>
     <string name="goal_add_title">هدف جديد</string>
     <string name="goal_name_hint">الاسم (مثال: موبايل جديد)</string>
     <string name="goal_amount_hint">المبلغ المستهدف بالجنيه</string>
     <string name="goal_permonth_hint">المدخر الشهري بالجنيه</string>
-    <string name="goal_progress">%1$s / %2$s %3$s</string>
     <string name="goal_done">تم ✓</string>
     <string name="goal_months">حوالي %1$d شهر · تتحقق حوالي %2$s</string>
     <string name="goal_deposit">أضف مبلغًا مدخرًا</string>
     <string name="goal_deposit_title">المدخر لـ %1$s</string>
     <string name="goal_remove">حذف الهدف</string>
-    <string name="action_close">إغلاق</string>
+    <string name="goal_empty">لا توجد أهداف بعد — اضغط ＋ لإضافة أول حلم.</string>
+    <string name="goal_summary">مدخر %1$s من %2$s %3$s حتى الآن</string>
+    <string name="goal_per_month">%1$s %2$s شهريًا</string>
 </resources>

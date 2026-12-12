@@ -147,7 +147,7 @@ class MainActivity : Activity() {
             return true
         }
         if (item.itemId == R.id.menu_goals) {
-            showGoalsDialog()
+            startActivity(Intent(this, GoalsActivity::class.java))
             return true
         }
         return super.onOptionsItemSelected(item)
@@ -461,102 +461,6 @@ class MainActivity : Activity() {
                 store.setBudget(monthKey, cents)
                 dialog.dismiss()
                 refresh()
-            }
-        }
-        dialog.show()
-    }
-
-    private fun showGoalsDialog() {
-        val goals = store.goals()
-        val items = goals.map { goalLine(it) } + getString(R.string.goal_add)
-        AlertDialog.Builder(this)
-            .setTitle(R.string.goals_title)
-            .setItems(items.toTypedArray()) { _, which ->
-                if (which == goals.size) showAddGoalDialog()
-                else showGoalOptions(goals[which])
-            }
-            .setNegativeButton(R.string.action_close, null)
-            .show()
-    }
-
-    private fun goalLine(goal: Goal): String {
-        val currency = getString(R.string.currency)
-        val base = goal.name + " · " + getString(
-            R.string.goal_progress,
-            Ledger.money(goal.savedCents), Ledger.money(goal.targetCents), currency
-        )
-        val remaining = goal.targetCents - goal.savedCents
-        if (remaining <= 0) return base + " · " + getString(R.string.goal_done)
-        val months = Ledger.goalMonthsNeeded(remaining, goal.perMonthCents)
-        if (months < 0) return base
-        // shortcut: cap at 50 years so absurd plans still show a sane month name
-        val whenDate = Calendar.getInstance().apply { add(Calendar.MONTH, months.coerceAtMost(600L).toInt()) }
-        return base + " · " + getString(
-            R.string.goal_months, months.coerceAtMost(600L), monthFmt.format(whenDate.time)
-        )
-    }
-
-    private fun showGoalOptions(goal: Goal) {
-        AlertDialog.Builder(this)
-            .setTitle(goalLine(goal))
-            .setItems(arrayOf(getString(R.string.goal_deposit), getString(R.string.goal_remove))) { _, which ->
-                if (which == 0) showGoalDepositDialog(goal)
-                else {
-                    store.removeGoal(goal.id)
-                    showGoalsDialog()
-                }
-            }
-            .show()
-    }
-
-    private fun showGoalDepositDialog(goal: Goal) {
-        val view = layoutInflater.inflate(R.layout.dialog_budget, null)
-        val input = view.findViewById<EditText>(R.id.budgetEdit)
-        input.setHint(R.string.amount_hint)
-        val dialog = AlertDialog.Builder(this)
-            .setTitle(getString(R.string.goal_deposit_title, goal.name))
-            .setView(view)
-            .setPositiveButton(R.string.action_save, null)
-            .setNegativeButton(R.string.action_cancel, null)
-            .create()
-        dialog.setOnShowListener {
-            dialog.getButton(DialogInterface.BUTTON_POSITIVE).setOnClickListener {
-                val cents = Parser.parseCents(input.text.toString())
-                if (cents == null || cents <= 0) {
-                    Toast.makeText(this, R.string.invalid_amount, Toast.LENGTH_SHORT).show()
-                    return@setOnClickListener
-                }
-                store.addGoalSaved(goal.id, cents)
-                dialog.dismiss()
-                showGoalsDialog()
-            }
-        }
-        dialog.show()
-    }
-
-    private fun showAddGoalDialog() {
-        val view = layoutInflater.inflate(R.layout.dialog_goal, null)
-        val nameEdit = view.findViewById<EditText>(R.id.goalNameEdit)
-        val amountEdit = view.findViewById<EditText>(R.id.goalAmountEdit)
-        val perMonthEdit = view.findViewById<EditText>(R.id.goalPerMonthEdit)
-        val dialog = AlertDialog.Builder(this)
-            .setTitle(R.string.goal_add_title)
-            .setView(view)
-            .setPositiveButton(R.string.action_save, null)
-            .setNegativeButton(R.string.action_cancel, null)
-            .create()
-        dialog.setOnShowListener {
-            dialog.getButton(DialogInterface.BUTTON_POSITIVE).setOnClickListener {
-                val name = nameEdit.text.toString().trim()
-                val target = Parser.parseCents(amountEdit.text.toString())
-                val perMonth = Parser.parseCents(perMonthEdit.text.toString())
-                if (name.isEmpty() || target == null || target <= 0 || perMonth == null || perMonth <= 0) {
-                    Toast.makeText(this, R.string.invalid_amount, Toast.LENGTH_SHORT).show()
-                    return@setOnClickListener
-                }
-                store.addGoal(Goal(store.nextGoalId(), name, target, 0L, perMonth))
-                dialog.dismiss()
-                showGoalsDialog()
             }
         }
         dialog.show()
