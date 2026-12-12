@@ -25,6 +25,10 @@ own lock every time it opens (only if the phone has a PIN/pattern/fingerprint).
 - Tap a card to change "what it was for"; the text is remembered for every message
   from the same shop. Generic rows (Transfer, ATM) change only that row. Wrong rows
   can be hidden.
+- Menu → Goals: add a saving dream (name, target amount, what you save per month);
+  each row shows progress, how many months are left and around when you get there
+  (e.g. `New phone · 5,000 / 60,000 EGP · about 19 months · around July 2028`).
+  Tap a goal to log money saved or delete it.
 - `+` adds a manual entry (spent or received, dated today); manual rows can be edited
   or deleted.
 - Two account balances (CIB / Vodafone Cash), each independent: newest bank figure
@@ -33,7 +37,7 @@ own lock every time it opens (only if the phone has a PIN/pattern/fingerprint).
   Movements read from messages add on receive and subtract on spend, per account.
 - English and Arabic labels via `values/` and `values-ar/`; dark mode follows the phone.
 
-Edits, manual entries and budgets live in a private prefs file; clearing app data
+Edits, manual entries, goals and budgets live in a private prefs file; clearing app data
 erases them. SMS texts stay in the inbox and are re-read on every load, but only the
 last 5 months are scanned — older messages never reach the list.
 

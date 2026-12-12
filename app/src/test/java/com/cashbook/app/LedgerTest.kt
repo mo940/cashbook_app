@@ -78,4 +78,12 @@ class LedgerTest {
     fun noFigureAndNoBaseMeansNoBalance() {
         assertNull(Ledger.balanceFrom(listOf(txn(100, 100, true)), 0L, 0L))
     }
+
+    @Test
+    fun goalMonthsNeededCeilsAndNeedsPlan() {
+        assertEquals(-1L, Ledger.goalMonthsNeeded(1000, 0))
+        assertEquals(0L, Ledger.goalMonthsNeeded(0, 50000))
+        assertEquals(2L, Ledger.goalMonthsNeeded(100000, 50000))
+        assertEquals(3L, Ledger.goalMonthsNeeded(100001, 50000))
+    }
 }

@@ -13,6 +13,14 @@ data class ManualTxn(
     val label: String,
 )
 
+data class Goal(
+    val id: Long,
+    val name: String,
+    val targetCents: Long,
+    val savedCents: Long,
+    val perMonthCents: Long,
+)
+
 /**
  * Small private store for everything the app adds on top of the SMS inbox:
  * label overrides, merchant memory, hidden rows, manual entries and per-month budgets.
@@ -119,6 +127,48 @@ class Store(context: Context) {
 
     fun nextManualId(): Long = (manual().maxOfOrNull { it.id } ?: 0L) + 1
 
+    fun goals(): List<Goal> {
+        val out = ArrayList<Goal>()
+        val array = JSONArray(prefs.getString(KEY_GOALS, "[]") ?: "[]")
+        for (i in 0 until array.length()) {
+            val item = array.getJSONObject(i)
+            out.add(
+                Goal(
+                    id = item.getLong("id"),
+                    name = item.getString("name"),
+                    targetCents = item.getLong("target"),
+                    savedCents = item.getLong("saved"),
+                    perMonthCents = item.getLong("perMonth"),
+                )
+            )
+        }
+        return out
+    }
+
+    fun addGoal(goal: Goal) = writeGoals(goals() + goal)
+
+    fun addGoalSaved(id: Long, cents: Long) =
+        writeGoals(goals().map { if (it.id == id) it.copy(savedCents = it.savedCents + cents) else it })
+
+    fun removeGoal(id: Long) = writeGoals(goals().filter { it.id != id })
+
+    fun nextGoalId(): Long = (goals().maxOfOrNull { it.id } ?: 0L) + 1
+
+    private fun writeGoals(goals: List<Goal>) {
+        val array = JSONArray()
+        goals.forEach {
+            array.put(
+                JSONObject()
+                    .put("id", it.id)
+                    .put("name", it.name)
+                    .put("target", it.targetCents)
+                    .put("saved", it.savedCents)
+                    .put("perMonth", it.perMonthCents)
+            )
+        }
+        prefs.edit().putString(KEY_GOALS, array.toString()).apply()
+    }
+
     fun alerted(monthKey: String): Int = prefs.getInt("alert_$monthKey", 0)
 
     fun setAlerted(monthKey: String, level: Int) {
@@ -151,5 +201,6 @@ class Store(context: Context) {
         const val KEY_MERCHANTS = "merchants"
         const val KEY_HIDDEN = "hidden"
         const val KEY_MANUAL = "manual"
+        const val KEY_GOALS = "goals"
     }
 }

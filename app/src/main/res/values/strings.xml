@@ -40,4 +40,18 @@
     <string name="alert_80_text">%1$s EGP left of %2$s budget</string>
     <string name="alert_100_text">%1$s EGP left of %2$s budget</string>
     <string name="source_manual">Manual</string>
+    <string name="menu_goals">Goals</string>
+    <string name="goals_title">Savings goals</string>
+    <string name="goal_add">＋ New goal</string>
+    <string name="goal_add_title">New goal</string>
+    <string name="goal_name_hint">Name (e.g. New phone)</string>
+    <string name="goal_amount_hint">Target amount in EGP</string>
+    <string name="goal_permonth_hint">Saving per month in EGP</string>
+    <string name="goal_progress">%1$s / %2$s %3$s</string>
+    <string name="goal_done">done ✓</string>
+    <string name="goal_months">about %1$d months · around %2$s</string>
+    <string name="goal_deposit">Add saved money</string>
+    <string name="goal_deposit_title">Saved for %1$s</string>
+    <string name="goal_remove">Delete goal</string>
+    <string name="action_close">Close</string>
 </resources>

@@ -142,5 +142,12 @@ object Ledger {
             .sumOf { if (it.spent) -it.cents else it.cents }
     }
 
+    /** Whole months to save [remaining] at [perMonth] cents/month; -1 when no plan is set. */
+    fun goalMonthsNeeded(remaining: Long, perMonth: Long): Long = when {
+        perMonth <= 0L -> -1L
+        remaining <= 0L -> 0L
+        else -> (remaining + perMonth - 1) / perMonth
+    }
+
     private val GENERIC = setOf("Transfer", "Withdrawal", "Purchase", "Payment", "Other", "ATM")
 }
