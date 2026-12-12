@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Background circle -->
+    <path
+        android:fillColor="#176B5E"
+        android:pathData="M54,54m-40,0a40,40 0,1 1,80 0a40,40 0,1 1,-80 0" />
+
+    <!-- Card body -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M24,36h60v38h-60z" />
+
+    <!-- Card stripe -->
+    <path
+        android:fillColor="#0D4F45"
+        android:pathData="M24,44h60v7h-60z" />
+
+    <!-- Chip -->
+    <path
+        android:fillColor="#2DD4BE"
+        android:pathData="M32,58h14v10h-14z" />
+    <path
+        android:fillColor="#0D4F45"
+        android:pathData="M32,62.5h14v1h-14zM38.5,58h1v10h-1z" />
+
+    <!-- Card number line -->
+    <path
+        android:fillColor="#DDD9D1"
+        android:pathData="M56,62h20v4h-20z" />
+</vector>

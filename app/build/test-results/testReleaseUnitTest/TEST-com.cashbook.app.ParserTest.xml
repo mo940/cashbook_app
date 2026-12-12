@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.cashbook.app.ParserTest" tests="23" skipped="0" failures="0" errors="0" timestamp="2026-12-12T14:19:10" hostname="debian" time="0.087">
+  <properties/>
+  <testcase name="balanceOnlyMessageIsIgnored" classname="com.cashbook.app.ParserTest" time="0.034"/>
+  <testcase name="cibInstantTransferOutIsSpend" classname="com.cashbook.app.ParserTest" time="0.008"/>
+  <testcase name="vodafoneReceivedIsIncome" classname="com.cashbook.app.ParserTest" time="0.002"/>
+  <testcase name="cibPurchaseUsesTransactionAmountNotBalance" classname="com.cashbook.app.ParserTest" time="0.002"/>
+  <testcase name="typedAmountsAreConvertedToCents" classname="com.cashbook.app.ParserTest" time="0.001"/>
+  <testcase name="cibInstantTransferInIsIncome" classname="com.cashbook.app.ParserTest" time="0.004"/>
+  <testcase name="cibDebitCardPurchaseArabic" classname="com.cashbook.app.ParserTest" time="0.003"/>
+  <testcase name="cibOtpSenderIsNotRecognized" classname="com.cashbook.app.ParserTest" time="0.0"/>
+  <testcase name="vodafoneTransferOutIsSpend" classname="com.cashbook.app.ParserTest" time="0.009"/>
+  <testcase name="cibCreditCard1053WordingIsHidden" classname="com.cashbook.app.ParserTest" time="0.001"/>
+  <testcase name="cibCreditIsIncome" classname="com.cashbook.app.ParserTest" time="0.001"/>
+  <testcase name="sendersAreRecognized" classname="com.cashbook.app.ParserTest" time="0.0"/>
+  <testcase name="hiddenAccountMessagesAreSkipped" classname="com.cashbook.app.ParserTest" time="0.002"/>
+  <testcase name="messageWithoutAmountIsIgnored" classname="com.cashbook.app.ParserTest" time="0.0"/>
+  <testcase name="vfWalletEnglishMessages" classname="com.cashbook.app.ParserTest" time="0.002"/>
+  <testcase name="statementAndBalancePhrasesAreNotTheTransactionAmount" classname="com.cashbook.app.ParserTest" time="0.002"/>
+  <testcase name="arabicIndicDigitsAreNormalized" classname="com.cashbook.app.ParserTest" time="0.001"/>
+  <testcase name="singleDecimalAmountIsParsed" classname="com.cashbook.app.ParserTest" time="0.0"/>
+  <testcase name="cibOtpMessagesAreSkipped" classname="com.cashbook.app.ParserTest" time="0.0"/>
+  <testcase name="vfWalletArabicMessages" classname="com.cashbook.app.ParserTest" time="0.002"/>
+  <testcase name="vfCashAtmPinIsSkipped" classname="com.cashbook.app.ParserTest" time="0.0"/>
+  <testcase name="availableBalanceIsCaptured" classname="com.cashbook.app.ParserTest" time="0.002"/>
+  <testcase name="transferIntoMyAccountIsIncomeNotSpend" classname="com.cashbook.app.ParserTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

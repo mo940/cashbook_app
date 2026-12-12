@@ -1,0 +1,71 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.cashbook.app"
+4    android:versionCode="1"
+5    android:versionName="1.0" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="24"
+9        android:targetSdkVersion="34" />
+10
+11    <!-- No internet permission on purpose: messages never leave the phone. -->
+12    <uses-permission android:name="android.permission.READ_SMS" />
+12-->/home/moren-maher/money_app/app/src/main/AndroidManifest.xml:5:5-67
+12-->/home/moren-maher/money_app/app/src/main/AndroidManifest.xml:5:22-64
+13    <uses-permission android:name="android.permission.RECEIVE_SMS" />
+13-->/home/moren-maher/money_app/app/src/main/AndroidManifest.xml:6:5-70
+13-->/home/moren-maher/money_app/app/src/main/AndroidManifest.xml:6:22-67
+14    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+14-->/home/moren-maher/money_app/app/src/main/AndroidManifest.xml:7:5-77
+14-->/home/moren-maher/money_app/app/src/main/AndroidManifest.xml:7:22-74
+15
+16    <application
+16-->/home/moren-maher/money_app/app/src/main/AndroidManifest.xml:9:5-33:19
+17        android:allowBackup="false"
+17-->/home/moren-maher/money_app/app/src/main/AndroidManifest.xml:10:9-36
+18        android:debuggable="true"
+19        android:extractNativeLibs="false"
+20        android:icon="@mipmap/ic_launcher"
+20-->/home/moren-maher/money_app/app/src/main/AndroidManifest.xml:11:9-43
+21        android:label="@string/app_name"
+21-->/home/moren-maher/money_app/app/src/main/AndroidManifest.xml:12:9-41
+22        android:supportsRtl="true"
+22-->/home/moren-maher/money_app/app/src/main/AndroidManifest.xml:13:9-35
+23        android:theme="@style/AppTheme" >
+23-->/home/moren-maher/money_app/app/src/main/AndroidManifest.xml:14:9-40
+24        <activity
+24-->/home/moren-maher/money_app/app/src/main/AndroidManifest.xml:16:9-23:20
+25            android:name="com.cashbook.app.MainActivity"
+25-->/home/moren-maher/money_app/app/src/main/AndroidManifest.xml:17:13-41
+26            android:exported="true" >
+26-->/home/moren-maher/money_app/app/src/main/AndroidManifest.xml:18:13-36
+27            <intent-filter>
+27-->/home/moren-maher/money_app/app/src/main/AndroidManifest.xml:19:13-22:29
+28                <action android:name="android.intent.action.MAIN" />
+28-->/home/moren-maher/money_app/app/src/main/AndroidManifest.xml:20:17-69
+28-->/home/moren-maher/money_app/app/src/main/AndroidManifest.xml:20:25-66
+29
+30                <category android:name="android.intent.category.LAUNCHER" />
+30-->/home/moren-maher/money_app/app/src/main/AndroidManifest.xml:21:17-77
+30-->/home/moren-maher/money_app/app/src/main/AndroidManifest.xml:21:27-74
+31            </intent-filter>
+32        </activity>
+33
+34        <receiver
+34-->/home/moren-maher/money_app/app/src/main/AndroidManifest.xml:25:9-32:20
+35            android:name="com.cashbook.app.SmsReceiver"
+35-->/home/moren-maher/money_app/app/src/main/AndroidManifest.xml:26:13-40
+36            android:exported="true"
+36-->/home/moren-maher/money_app/app/src/main/AndroidManifest.xml:27:13-36
+37            android:permission="android.permission.BROADCAST_SMS" >
+37-->/home/moren-maher/money_app/app/src/main/AndroidManifest.xml:28:13-66
+38            <intent-filter>
+38-->/home/moren-maher/money_app/app/src/main/AndroidManifest.xml:29:13-31:29
+39                <action android:name="android.provider.Telephony.SMS_RECEIVED" />
+39-->/home/moren-maher/money_app/app/src/main/AndroidManifest.xml:30:17-82
+39-->/home/moren-maher/money_app/app/src/main/AndroidManifest.xml:30:25-79
+40            </intent-filter>
+41        </receiver>
+42    </application>
+43
+44</manifest>

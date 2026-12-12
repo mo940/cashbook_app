@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="accent">#2DD4BE</color>
+    <color name="bg">#13151A</color>
+    <color name="brand">#2DD4BE</color>
+    <color name="brand_dark">#176B5E</color>
+    <color name="card">#1C1E25</color>
+    <color name="divider">#292B34</color>
+    <color name="text">#E2E4E9</color>
+    <color name="text_secondary">#8D909E</color>
+    <style name="AppTheme" parent="@android:style/Theme.Material">
+        <item name="android:colorPrimary">@color/brand</item>
+        <item name="android:colorPrimaryDark">@color/brand_dark</item>
+        <item name="android:colorAccent">@color/accent</item>
+        <item name="android:windowBackground">@color/bg</item>
+    </style>
+</resources>
