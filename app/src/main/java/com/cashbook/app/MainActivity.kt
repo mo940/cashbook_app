@@ -12,12 +12,15 @@ import android.os.Build
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
-import android.view.Menu
-import android.view.MenuItem
+import android.view.LayoutInflater
 import android.view.View
+import android.view.ViewGroup
+import android.widget.BaseAdapter
 import android.widget.CheckBox
 import android.widget.EditText
+import android.widget.ImageView
 import android.widget.ListView
+import android.widget.ProgressBar
 import android.widget.RadioGroup
 import android.widget.SimpleAdapter
 import android.widget.TextView
@@ -45,6 +48,18 @@ class MainActivity : Activity() {
 
     private lateinit var store: Store
     private var scan = Ledger.Scan(emptyList(), 0, 0, 0)
+    private var goals: List<Goal> = emptyList()
+    private var currentTab = 0
+    private lateinit var sectionTxn: View
+    private lateinit var sectionGoal: View
+    private lateinit var sectionBudget: View
+    private lateinit var fab: TextView
+    private lateinit var goalSummary: TextView
+    private lateinit var goalList: ListView
+    private lateinit var budgetTabMonth: TextView
+    private lateinit var budgetTabLine: TextView
+    private lateinit var budgetTabLeft: TextView
+    private lateinit var budgetTabProgress: ProgressBar
     private val month = Calendar.getInstance()
     private val dateFmt = SimpleDateFormat("dd/MM/yyyy", Locale.US)
     private val monthFmt = SimpleDateFormat("MMMM yyyy", Locale.getDefault())
@@ -93,7 +108,23 @@ class MainActivity : Activity() {
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) = render()
             override fun afterTextChanged(s: Editable?) = Unit
         })
-        findViewById<View>(R.id.add).setOnClickListener { showAddDialog() }
+        fab = findViewById(R.id.add)
+        sectionTxn = findViewById(R.id.sectionTxn)
+        sectionGoal = findViewById(R.id.sectionGoal)
+        sectionBudget = findViewById(R.id.sectionBudget)
+        goalSummary = findViewById(R.id.goalSummary)
+        goalList = findViewById(R.id.goalList)
+        goalList.adapter = GoalAdapter()
+        goalList.setOnItemClickListener { _, _, position, _ -> showGoalOptions(goals[position]) }
+        budgetTabMonth = findViewById(R.id.budgetTabMonth)
+        budgetTabLine = findViewById(R.id.budgetTabLine)
+        budgetTabLeft = findViewById(R.id.budgetTabLeft)
+        budgetTabProgress = findViewById(R.id.budgetTabProgress)
+        findViewById<View>(R.id.budgetTabEdit).setOnClickListener { showBudgetDialog() }
+        findViewById<View>(R.id.tabTxn).setOnClickListener { selectTab(0) }
+        findViewById<View>(R.id.tabGoal).setOnClickListener { selectTab(1) }
+        findViewById<View>(R.id.tabBudget).setOnClickListener { selectTab(2) }
+        selectTab(0)
     }
 
     override fun onResume() {
@@ -134,23 +165,6 @@ class MainActivity : Activity() {
                 finish()
             }
         }
-    }
-
-    override fun onCreateOptionsMenu(menu: Menu): Boolean {
-        menuInflater.inflate(R.menu.main_menu, menu)
-        return true
-    }
-
-    override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        if (item.itemId == R.id.menu_budget) {
-            showBudgetDialog()
-            return true
-        }
-        if (item.itemId == R.id.menu_goals) {
-            startActivity(Intent(this, GoalsActivity::class.java))
-            return true
-        }
-        return super.onOptionsItemSelected(item)
     }
 
     private fun proceed() {
@@ -274,6 +288,164 @@ class MainActivity : Activity() {
             intArrayOf(R.id.label, R.id.amount, R.id.source, R.id.date)
         )
         list.setOnItemClickListener { _, _, position, _ -> showEditDialog(rows[position].second) }
+        renderGoals()
+        renderBudgetTab()
+    }
+
+    private fun selectTab(index: Int) {
+        currentTab = index
+        sectionTxn.visibility = if (index == 0) View.VISIBLE else View.GONE
+        sectionGoal.visibility = if (index == 1) View.VISIBLE else View.GONE
+        sectionBudget.visibility = if (index == 2) View.VISIBLE else View.GONE
+        fab.visibility = if (index == 2) View.GONE else View.VISIBLE
+        fab.setOnClickListener { if (index == 1) showAddGoalDialog() else showAddDialog() }
+        val active = getColor(R.color.brand)
+        val idle = getColor(R.color.text_secondary)
+        tintTab(R.id.tabTxnIcon, R.id.tabTxnLabel, index == 0, active, idle)
+        tintTab(R.id.tabGoalIcon, R.id.tabGoalLabel, index == 1, active, idle)
+        tintTab(R.id.tabBudgetIcon, R.id.tabBudgetLabel, index == 2, active, idle)
+    }
+
+    private fun tintTab(iconId: Int, labelId: Int, on: Boolean, active: Int, idle: Int) {
+        findViewById<ImageView>(iconId).setColorFilter(if (on) active else idle)
+        findViewById<TextView>(labelId).setTextColor(if (on) active else idle)
+    }
+
+    private fun renderGoals() {
+        goals = store.goals()
+        if (goals.isEmpty()) {
+            goalSummary.text = getString(R.string.goal_empty)
+        } else {
+            val currency = getString(R.string.currency)
+            goalSummary.text = getString(
+                R.string.goal_summary,
+                Ledger.money(goals.sumOf { it.savedCents }),
+                Ledger.money(goals.sumOf { it.targetCents }),
+                currency,
+            )
+        }
+        (goalList.adapter as BaseAdapter).notifyDataSetChanged()
+    }
+
+    private fun planText(goal: Goal): String {
+        val remaining = goal.targetCents - goal.savedCents
+        if (remaining <= 0) return getString(R.string.goal_done)
+        val months = Ledger.goalMonthsNeeded(remaining, goal.perMonthCents)
+        if (months < 0) return ""
+        // shortcut: cap at 50 years so absurd plans still show a sane month name
+        val capped = months.coerceAtMost(600L)
+        val whenDate = Calendar.getInstance().apply { add(Calendar.MONTH, capped.toInt()) }
+        return getString(R.string.goal_months, capped, monthFmt.format(whenDate.time))
+    }
+
+    private fun renderBudgetTab() {
+        val monthKey = Ledger.monthKey(month)
+        val budget = store.budgetCents(monthKey)
+        val start = Ledger.monthStart(month)
+        val end = Ledger.monthEnd(month)
+        val spent = scan.txns.filter { it.millis in start..end && it.spent }.sumOf { it.cents }
+        val currency = getString(R.string.currency)
+        budgetTabMonth.text = monthFmt.format(Date(month.timeInMillis))
+        if (budget <= 0) {
+            budgetTabLine.text = getString(R.string.budget_none)
+            budgetTabLeft.text = ""
+            budgetTabProgress.progress = 0
+        } else {
+            budgetTabLine.text = getString(
+                R.string.budget_tab_line, Ledger.money(budget), currency, Ledger.money(spent)
+            )
+            budgetTabLeft.text = getString(R.string.budget_tab_left, Ledger.money(budget - spent), currency)
+            budgetTabProgress.progress = ((spent * 100) / budget).coerceIn(0L, 100L).toInt()
+        }
+    }
+
+    private inner class GoalAdapter : BaseAdapter() {
+        override fun getCount() = goals.size
+        override fun getItem(position: Int) = goals[position]
+        override fun getItemId(position: Int) = goals[position].id
+
+        override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
+            val view = convertView ?: LayoutInflater.from(this@MainActivity)
+                .inflate(R.layout.row_goal, parent, false)
+            val goal = goals[position]
+            val currency = getString(R.string.currency)
+            view.findViewById<TextView>(R.id.goalName).text = goal.name
+            view.findViewById<TextView>(R.id.goalAmount).text =
+                Ledger.money(goal.savedCents) + " / " + Ledger.money(goal.targetCents) + " " + currency
+            view.findViewById<TextView>(R.id.goalPerMonth).text =
+                getString(R.string.goal_per_month, Ledger.money(goal.perMonthCents), currency)
+            view.findViewById<TextView>(R.id.goalPlan).text = planText(goal)
+            view.findViewById<ProgressBar>(R.id.goalProgress).progress =
+                if (goal.targetCents <= 0) 0
+                else (goal.savedCents * 100 / goal.targetCents).coerceIn(0L, 100L).toInt()
+            return view
+        }
+    }
+
+    private fun showGoalOptions(goal: Goal) {
+        AlertDialog.Builder(this)
+            .setTitle(goal.name)
+            .setItems(arrayOf(getString(R.string.goal_deposit), getString(R.string.goal_remove))) { _, which ->
+                if (which == 0) showGoalDepositDialog(goal)
+                else {
+                    store.removeGoal(goal.id)
+                    renderGoals()
+                }
+            }
+            .show()
+    }
+
+    private fun showGoalDepositDialog(goal: Goal) {
+        val view = layoutInflater.inflate(R.layout.dialog_budget, null)
+        val input = view.findViewById<EditText>(R.id.budgetEdit)
+        input.setHint(R.string.amount_hint)
+        val dialog = AlertDialog.Builder(this)
+            .setTitle(getString(R.string.goal_deposit_title, goal.name))
+            .setView(view)
+            .setPositiveButton(R.string.action_save, null)
+            .setNegativeButton(R.string.action_cancel, null)
+            .create()
+        dialog.setOnShowListener {
+            dialog.getButton(DialogInterface.BUTTON_POSITIVE).setOnClickListener {
+                val cents = Parser.parseCents(input.text.toString())
+                if (cents == null || cents <= 0) {
+                    Toast.makeText(this, R.string.invalid_amount, Toast.LENGTH_SHORT).show()
+                    return@setOnClickListener
+                }
+                store.addGoalSaved(goal.id, cents)
+                dialog.dismiss()
+                renderGoals()
+            }
+        }
+        dialog.show()
+    }
+
+    private fun showAddGoalDialog() {
+        val view = layoutInflater.inflate(R.layout.dialog_goal, null)
+        val nameEdit = view.findViewById<EditText>(R.id.goalNameEdit)
+        val amountEdit = view.findViewById<EditText>(R.id.goalAmountEdit)
+        val perMonthEdit = view.findViewById<EditText>(R.id.goalPerMonthEdit)
+        val dialog = AlertDialog.Builder(this)
+            .setTitle(R.string.goal_add_title)
+            .setView(view)
+            .setPositiveButton(R.string.action_save, null)
+            .setNegativeButton(R.string.action_cancel, null)
+            .create()
+        dialog.setOnShowListener {
+            dialog.getButton(DialogInterface.BUTTON_POSITIVE).setOnClickListener {
+                val name = nameEdit.text.toString().trim()
+                val target = Parser.parseCents(amountEdit.text.toString())
+                val perMonth = Parser.parseCents(perMonthEdit.text.toString())
+                if (name.isEmpty() || target == null || target <= 0 || perMonth == null || perMonth <= 0) {
+                    Toast.makeText(this, R.string.invalid_amount, Toast.LENGTH_SHORT).show()
+                    return@setOnClickListener
+                }
+                store.addGoal(Goal(store.nextGoalId(), name, target, 0L, perMonth))
+                dialog.dismiss()
+                renderGoals()
+            }
+        }
+        dialog.show()
     }
 
     private fun showAddDialog() {

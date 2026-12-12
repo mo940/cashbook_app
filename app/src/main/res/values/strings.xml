@@ -12,7 +12,13 @@
     <string name="currency">EGP</string>
     <string name="scan_status">Scanned %1$d SMS · %2$d from CIB/Vodafone Cash · %3$d not recognised · tap a card for details</string>
     <string name="search_hint">Search…</string>
-    <string name="menu_budget">Budget</string>
+    <string name="tab_transactions">Transactions</string>
+    <string name="tab_goals">Goals</string>
+    <string name="tab_budget">Budget</string>
+    <string name="budget_set">Set budget</string>
+    <string name="budget_none">No budget for this month yet.</string>
+    <string name="budget_tab_line">Budget %1$s %2$s · spent %3$s</string>
+    <string name="budget_tab_left">%1$s %2$s left</string>
     <string name="account_balance_line">%1$s: %2$s %3$s</string>
     <string name="balance_date">as of %1$s · tap to edit</string>
     <string name="edited_balance">manual since %1$s · later messages update it</string>
@@ -40,7 +46,6 @@
     <string name="alert_80_text">%1$s EGP left of %2$s budget</string>
     <string name="alert_100_text">%1$s EGP left of %2$s budget</string>
     <string name="source_manual">Manual</string>
-    <string name="menu_goals">Goals</string>
     <string name="goals_title">Savings goals</string>
     <string name="goal_add_title">New goal</string>
     <string name="goal_name_hint">Name (e.g. New phone)</string>

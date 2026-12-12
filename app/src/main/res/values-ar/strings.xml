@@ -12,7 +12,13 @@
     <string name="currency">جنيه</string>
     <string name="scan_status">تم فحص %1$d رسالة · %2$d من CIB/فودافون كاش · %3$d غير مفهومة · اضغط على بطاقة للتفاصيل</string>
     <string name="search_hint">بحث…</string>
-    <string name="menu_budget">الميزانية</string>
+    <string name="tab_transactions">المعاملات</string>
+    <string name="tab_goals">الأهداف</string>
+    <string name="tab_budget">الميزانية</string>
+    <string name="budget_set">حدد الميزانية</string>
+    <string name="budget_none">لا توجد ميزانية لهذا الشهر بعد.</string>
+    <string name="budget_tab_line">الميزانية %1$s %2$s · المصروف %3$s</string>
+    <string name="budget_tab_left">متبقي %1$s %2$s</string>
     <string name="account_balance_line">%1$s: %2$s %3$s</string>
     <string name="balance_date">بتاريخ %1$s · دوس للتعديل</string>
     <string name="edited_balance">يدوي من %1$s · الرسائل بعدها بتحدّثه</string>
@@ -40,7 +46,6 @@
     <string name="alert_80_text">متبقي %1$s جنيه من %2$s للميزانية</string>
     <string name="alert_100_text">متبقي %1$s جنيه من %2$s للميزانية</string>
     <string name="source_manual">يدوي</string>
-    <string name="menu_goals">الأهداف</string>
     <string name="goals_title">أهداف الادخار</string>
     <string name="goal_add_title">هدف جديد</string>
     <string name="goal_name_hint">الاسم (مثال: موبايل جديد)</string>

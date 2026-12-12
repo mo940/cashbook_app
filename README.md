@@ -19,13 +19,14 @@ own lock every time it opens (only if the phone has a PIN/pattern/fingerprint).
 
 - Month arrows `‹ November 2026 ›`; each month has its own total, cards and budget.
 - Search box filters the shown month by shop, amount, date or source.
-- Budget per month: menu → Budget, saved for that month only; the `Budget left`
+- Bottom bar switches **Transactions · Goals · Budget**.
+- Budget per month: Budget tab → Set budget, saved for that month only; the `Budget left`
   tile shows what remains (negative when over); SMS arriving at 80% and at 100%
   posts one notification each.
 - Tap a card to change "what it was for"; the text is remembered for every message
   from the same shop. Generic rows (Transfer, ATM) change only that row. Wrong rows
   can be hidden.
-- Menu → Goals: add a saving dream (name, target amount, what you save per month);
+- Goals tab: add a saving dream (name, target amount, what you save per month);
   each row shows progress, how many months are left and around when you get there
   (e.g. `New phone · 5,000 / 60,000 EGP · about 19 months · around July 2028`).
   Tap a goal to log money saved or delete it.
