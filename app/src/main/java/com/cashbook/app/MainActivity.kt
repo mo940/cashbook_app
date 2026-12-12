@@ -10,8 +10,6 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
-import android.text.Editable
-import android.text.TextWatcher
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -44,8 +42,6 @@ class MainActivity : Activity() {
     private lateinit var statsDivider: View
     private lateinit var list: ListView
     private lateinit var monthLabel: TextView
-    private lateinit var search: EditText
-
     private lateinit var store: Store
     private var scan = Ledger.Scan(emptyList(), 0, 0, 0)
     private var goals: List<Goal> = emptyList()
@@ -87,7 +83,6 @@ class MainActivity : Activity() {
         statsDivider = findViewById(R.id.statsDivider)
         list = findViewById(R.id.list)
         monthLabel = findViewById(R.id.monthLabel)
-        search = findViewById(R.id.search)
 
         normalizeMonth()
 
@@ -103,11 +98,6 @@ class MainActivity : Activity() {
             normalizeMonth()
             refresh()
         }
-        search.addTextChangedListener(object : TextWatcher {
-            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
-            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) = render()
-            override fun afterTextChanged(s: Editable?) = Unit
-        })
         fab = findViewById(R.id.add)
         sectionTxn = findViewById(R.id.sectionTxn)
         sectionGoal = findViewById(R.id.sectionGoal)
@@ -265,14 +255,7 @@ class MainActivity : Activity() {
             getString(R.string.txn_count, spentTxns.size) + " · " + scanText
         }
 
-        val query = search.text.toString().trim().lowercase(Locale.ROOT)
-        val visible = monthTxns.filter { txn ->
-            if (query.isEmpty()) return@filter true
-            val haystack = txn.label + " " + txn.source + " " + Ledger.money(txn.cents) + " " +
-                dateFmt.format(Date(txn.millis)) + " " + txn.raw
-            haystack.lowercase(Locale.ROOT).contains(query)
-        }
-        val rows = visible.map {
+        val rows = monthTxns.map {
             mapOf(
                 "label" to it.label,
                 "amount" to "${if (it.spent) "-" else "+"}${Ledger.money(it.cents)} $currency",

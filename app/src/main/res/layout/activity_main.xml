@@ -2,13 +2,13 @@
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg">
+    android:background="@color/bg"
+    android:fitsSystemWindows="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:orientation="vertical"
-        android:fitsSystemWindows="true">
+        android:orientation="vertical">
 
         <FrameLayout
             android:id="@+id/content"
@@ -67,21 +67,6 @@
                         android:focusable="true"
                         android:background="?android:attr/selectableItemBackground" />
                 </LinearLayout>
-
-                <EditText
-                    android:id="@+id/search"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:background="@drawable/card_bg"
-                    android:padding="10dp"
-                    android:textSize="14sp"
-                    android:hint="@string/search_hint"
-                    android:textColor="@color/text"
-                    android:textColorHint="@color/text_secondary"
-                    android:inputType="text"
-                    android:maxLines="1"
-                    android:imeOptions="actionSearch" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -447,7 +432,10 @@
         android:layout_width="56dp"
         android:layout_height="56dp"
         android:layout_gravity="bottom|end"
-        android:layout_margin="20dp"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="20dp"
+        android:layout_marginEnd="20dp"
+        android:layout_marginBottom="84dp"
         android:background="@drawable/fab_bg"
         android:elevation="4dp"
         android:gravity="center"

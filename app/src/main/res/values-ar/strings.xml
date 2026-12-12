@@ -11,7 +11,6 @@
     <string name="txn_count">%1$d معاملة</string>
     <string name="currency">جنيه</string>
     <string name="scan_status">تم فحص %1$d رسالة · %2$d من CIB/فودافون كاش · %3$d غير مفهومة · اضغط على بطاقة للتفاصيل</string>
-    <string name="search_hint">بحث…</string>
     <string name="tab_transactions">المعاملات</string>
     <string name="tab_goals">الأهداف</string>
     <string name="tab_budget">الميزانية</string>

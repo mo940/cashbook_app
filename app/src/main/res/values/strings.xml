@@ -11,7 +11,6 @@
     <string name="txn_count">%1$d transactions</string>
     <string name="currency">EGP</string>
     <string name="scan_status">Scanned %1$d SMS · %2$d from CIB/Vodafone Cash · %3$d not recognised · tap a card for details</string>
-    <string name="search_hint">Search…</string>
     <string name="tab_transactions">Transactions</string>
     <string name="tab_goals">Goals</string>
     <string name="tab_budget">Budget</string>
